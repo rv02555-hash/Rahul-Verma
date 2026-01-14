@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Branch Reporting</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 15px;
+    }
+    .container {
+      max-width: 520px;
+      margin: auto;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h2 { text-align: center; margin-bottom: 5px; }
+    .note { text-align: center; font-size: 13px; color: #555; margin-bottom: 15px; }
+    label { font-weight: bold; margin-top: 10px; display: block; }
+    input, select {
+      width: 100%; padding: 8px; margin-top: 5px;
+      border-radius: 4px; border: 1px solid #ccc;
+    }
+    .wa-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 18px;
+      font-size: 15px;
+      text-align: center;
+      background-color: #25D366;
+      color: #fff;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .footer {
+      text-align: center; font-size: 12px; color: #555;
+      margin-top: 18px; border-top: 1px solid #eee; padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Daily Performance Report</h2>
+    <div class="note">Submission allowed till 23:59 hrs</div>
+
+    <label>Date</label>
+    <input type="date" id="date" />
+
+    <label>Branch Name</label>
+    <select id="branch">
+      <option value="">-- Select Branch --</option>
+      <option>Pachokhara</option>
+      <option>Mirzapur</option>
+      <option>Sonbhadra</option>
+      <option>Vindhyanchal</option>
+    </select>
+
+    <label>Disbursement Amount (₹)</label>
+    <input type="number" id="disb" min="0" />
+
+    <label>PNPA Amount (₹)</label>
+    <input type="number" id="pnpa" min="0" />
+
+    <label>Re-KYC</label>
+    <input type="number" id="rekyc" min="0" />
+
+    <label>SB New A/c</label>
+    <input type="number" id="sb" min="0" />
+
+    <label>KCC Rollover</label>
+    <input type="number" id="kcc" min="0" />
+
+    <label>HMBR</label>
+    <input type="number" id="hmbr" min="0" />
+
+    <label>Dormant to Active</label>
+    <input type="number" id="dormant" min="0" />
+
+    <label>ATM</label>
+    <input type="number" id="atm" min="0" />
+
+    <label>SBY</label>
+    <input type="number" id="sby" min="0" />
+
+    <!-- REAL clickable WhatsApp link -->
+    <a href="#" id="waLink" class="wa-btn" onclick="prepareWhatsApp()">Send to WhatsApp Group</a>
+
+    <div class="footer">
+      Designed and Developed by <b>Rahul Verma</b>, Chief Manager, RO Mirzapur
+    </div>
+  </div>
+
+  <script>
+    // default date
+    const t = new Date();
+    document.getElementById('date').value =
+      t.getFullYear() + '-' +
+      String(t.getMonth() + 1).padStart(2, '0') + '-' +
+      String(t.getDate()).padStart(2, '0');
+
+    function prepareWhatsApp() {
+      const branch = document.getElementById('branch').value;
+      const dateVal = document.getElementById('date').value;
+
+      if (!branch || !dateVal) {
+        alert('Please select Branch and Date');
+        return false;
+      }
+
+      const d = dateVal.split('-');
+      const showDate = d[2] + '-' + d[1] + '-' + d[0];
+
+      const msg =
+        'DAILY REPORT\n\n' +
+        'BRANCH: ' + branch + '\n' +
+        'DATE: ' + showDate + '\n\n' +
+        'DISBURSEMENT: ₹' + (disb.value || 0) + '\n' +
+        'PNPA: ₹' + (pnpa.value || 0) + '\n' +
+        'RE-KYC: ' + (rekyc.value || 0) + '\n' +
+        'SB NEW A/C: ' + (sb.value || 0) + '\n' +
+        'KCC ROLLOVER: ' + (kcc.value || 0) + '\n' +
+        'HMBR: ' + (hmbr.value || 0) + '\n' +
+        'DORMANT TO ACTIVE: ' + (dormant.value || 0) + '\n' +
+        'ATM: ' + (atm.value || 0) + '\n' +
+        'SBY: ' + (sby.value || 0);
+
+      // Set href at click time (this is key)
+      document.getElementById('waLink').href =
+        'https://wa.me/?text=' + encodeURIComponent(msg);
+
+      // allow normal link navigation
+      return true;
+    }
+  </script>
+</body>
+</html>
